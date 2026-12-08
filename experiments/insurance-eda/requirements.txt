@@ -1,0 +1,10 @@
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.13
+scikit-learn>=1.4
+lightgbm>=4.3
+category-encoders>=2.6
+scipy>=1.11
+tqdm>=4.66
+jupyterlab>=4.0
