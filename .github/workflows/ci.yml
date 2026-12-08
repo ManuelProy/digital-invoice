@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verificar notebooks sin outputs
+        run: |
+          python -c "import glob,json,sys; files=[p for p in glob.glob('**/*.ipynb',recursive=True) if '.ipynb_checkpoints' not in p]; bad=[p for p in files if any(c.get('cell_type')=='code' and (c.get('outputs') or c.get('execution_count') is not None) for c in json.load(open(p,encoding='utf-8')).get('cells',[]))]; print(f'{len(files)} notebooks revisados'); print('Con outputs:', bad) if bad else print('Todos limpios'); sys.exit(1 if bad else 0)"
